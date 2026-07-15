@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pronóstico Deportivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="scoreboard-frame">
+    <header class="board-header">
+      <div class="board-header__brand">
+        <span class="board-header__dot"></span>
+        <h1>PRONÓSTICO<span>DEPORTIVO</span></h1>
+      </div>
+      <p class="board-header__tag">Próximo partido · lectura de forma · probabilidades calculadas</p>
+    </header>
+
+    <section class="control-panel">
+      <div class="field">
+        <label for="sport-select">Deporte</label>
+        <select id="sport-select">
+          {% for sport in sports %}
+          <option value="{{ sport }}">{{ sport }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field field--grow">
+        <label for="team-input">Equipo</label>
+        <input id="team-input" type="text" placeholder="Ej. Arsenal, Lakers, Yankees..." autocomplete="off" />
+        <div id="team-results" class="team-results"></div>
+      </div>
+
+      <button id="predict-btn" class="btn-predict" disabled>Ver pronóstico</button>
+    </section>
+
+    <section id="status-line" class="status-line" hidden></section>
+
+    <section id="result-panel" class="result-panel" hidden>
+      <div class="matchup">
+        <div class="matchup__team">
+          <span class="matchup__label">Local</span>
+          <span id="home-name" class="matchup__name">—</span>
+        </div>
+        <div class="matchup__center">
+          <span class="matchup__vs">VS</span>
+          <span id="match-date" class="matchup__date">—</span>
+          <span id="match-venue" class="matchup__venue"></span>
+        </div>
+        <div class="matchup__team matchup__team--away">
+          <span class="matchup__label">Visitante</span>
+          <span id="away-name" class="matchup__name">—</span>
+        </div>
+      </div>
+
+      <div class="best-pick">
+        <span class="best-pick__eyebrow">Mejor pronóstico</span>
+        <div class="best-pick__body">
+          <span id="best-pick-label" class="best-pick__label">—</span>
+          <span id="best-pick-prob" class="best-pick__prob">—%</span>
+        </div>
+        <div class="best-pick__bar"><div id="best-pick-fill" class="best-pick__fill"></div></div>
+      </div>
+
+      <div class="alt-picks">
+        <span class="alt-picks__eyebrow">Pronósticos alternativos</span>
+        <ul id="alt-picks-list" class="alt-picks__list"></ul>
+      </div>
+
+      <details class="raw-markets">
+        <summary>Ver todos los mercados calculados</summary>
+        <pre id="raw-markets-json"></pre>
+      </details>
+
+      <p class="disclaimer">
+        Los porcentajes son estimaciones estadísticas (ELO + Poisson) basadas en resultados
+        recientes disponibles vía API. No constituyen garantía de resultado ni recomendación
+        de apuesta.
+      </p>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
